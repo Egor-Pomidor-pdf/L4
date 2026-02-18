@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package mygrep.v1;
+
+option go_package = "mygrep/proto";
+
+message ProcessChunkRequest {
+  int64 id = 1;
+  string chunk = 2;
+  string pattern = 3;
+  bool ignore_case = 4;
+  bool invert_match = 5;
+  bool line_numbers = 6;
+}
+
+message ProcessChunkResponse {
+  int64 id = 1;
+  string output = 2;
+  string error = 3;
+}
+
+service GrepService {
+  rpc ProcessChunk(ProcessChunkRequest) returns (ProcessChunkResponse);
+}

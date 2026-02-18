@@ -1,0 +1,9 @@
+alpha
+beta
+ALPHA
+error: connection failed
+warning: retry
+info: ok
+gamma
+delta
+Error: timeout
